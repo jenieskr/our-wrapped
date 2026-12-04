@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#121212">
+<title>Our Wrapped ♡</title>
+<style>
+  :root { --green:#d7ff00; --black:#121212; --white:#f7f7f2; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; background:var(--black); color:var(--white);
+    font-family:Arial, Helvetica, sans-serif; overflow:hidden; }
+  .top { position:fixed; top:0; left:0; right:0; z-index:5; padding:20px 22px;
+    display:flex; justify-content:space-between; align-items:center; font-weight:800; letter-spacing:.04em; }
+  .brand { color:var(--green); font-size:14px; }
+  .counter { font-size:12px; opacity:.8; }
+  .progress { position:fixed; z-index:6; top:58px; left:22px; right:22px; display:flex; gap:5px; }
+  .bar { height:4px; flex:1; background:#ffffff35; border-radius:9px; overflow:hidden; }
+  .bar span { display:block; height:100%; width:0; background:var(--green); transition:width .25s; }
+  main { min-height:100vh; display:grid; place-items:center; padding:90px 22px 100px; }
+  .slide { display:none; width:min(760px,100%); min-height:62vh; position:relative;
+    flex-direction:column; justify-content:center; align-items:flex-start; padding:clamp(24px,6vw,58px);
+    border-radius:28px; overflow:hidden; isolation:isolate; animation:enter .45s ease; }
+  .slide.active { display:flex; }
+  @keyframes enter { from {opacity:0; transform:translateY(15px) scale(.985)} to {opacity:1; transform:none} }
+  .slide:before,.slide:after { content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(1px); }
+  .slide:before { width:330px; height:330px; right:-100px; top:-100px; background:#ffffff25; }
+  .slide:after { width:240px; height:240px; right:15%; bottom:-160px; background:#00000016; }
+  .dark { background:#202020; }
+  .lime { background:var(--green); color:#151515; }
+  .pink { background:#ff70b8; color:#21101a; }
+  .purple { background:#9b70ff; color:#160f28; }
+  .orange { background:#ff8747; color:#24130b; }
+  .blue { background:#75d7ff; color:#101e28; }
+  .eyebrow { font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; margin-bottom:20px; }
+  h1 { font-size:clamp(48px,10vw,104px); line-height:.88; letter-spacing:-.075em; margin:0 0 22px; font-weight:950; }
+  h2 { font-size:clamp(36px,7vw,70px); line-height:.94; letter-spacing:-.06em; margin:0 0 20px; font-weight:950; }
+  p { font-size:clamp(17px,2.5vw,22px); line-height:1.35; max-width:540px; margin:0; font-weight:600; }
+  .small { font-size:14px; opacity:.78; margin-top:18px; }
+  .big-date { font-size:clamp(72px,16vw,150px); line-height:.82; letter-spacing:-.09em; font-weight:950; }
+  .sticker { display:inline-block; margin-top:28px; padding:11px 16px; border:2px solid currentColor;
+    border-radius:999px; font-weight:900; transform:rotate(-4deg); }
+  .record { width:clamp(170px,42vw,260px); aspect-ratio:1; border-radius:50%; margin:25px 0;
+    background:repeating-radial-gradient(circle,#181818 0 2px,#292929 3px 5px);
+    display:grid; place-items:center; box-shadow:0 20px 50px #0005; }
+  .record:before { content:""; width:34%; aspect-ratio:1; border-radius:50%; background:var(--green);
+    border:8px solid #202020; }
+  .music-title { font-size:clamp(32px,7vw,58px); font-weight:950; letter-spacing:-.06em; }
+  .artist { font-size:20px; font-weight:700; opacity:.8; margin-top:8px; }
+  .cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-top:30px;
+    padding:16px 22px; border-radius:999px; background:var(--green); color:#101010;
+    text-decoration:none; font-size:14px; font-weight:950; letter-spacing:.03em; transition:transform .2s; }
+  .cta:hover { transform:scale(1.04); }
+  .controls { position:fixed; bottom:22px; left:0; right:0; z-index:5; display:flex; justify-content:center; gap:12px; padding:0 20px; }
+  button { border:0; border-radius:999px; padding:14px 22px; font-weight:900; font-size:14px; cursor:pointer; }
+  #back { background:#ffffff18; color:white; border:1px solid #ffffff35; }
+  #next { background:var(--green); color:#111; min-width:145px; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  .heart { font-size:clamp(55px,12vw,100px); line-height:1; margin:12px 0 25px; }
+  @media(max-width:520px) {
+    .slide { min-height:65vh; border-radius:22px; padding:28px 24px; }
+    .top { padding:16px 18px; } .progress { left:18px; right:18px; top:50px; }
+    main { padding:78px 14px 92px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">♫ OUR WRAPPED</div>
+  <div class="counter" id="counter">01 / 06</div>
+</header>
+<div class="progress" id="progress">
+  <div class="bar"><span></span></div><div class="bar"><span></span></div>
+  <div class="bar"><span></span></div><div class="bar"><span></span></div>
+  <div class="bar"><span></span></div><div class="bar"><span></span></div>
+</div>
+
+<main>
+  <section class="slide lime active">
+    <div class="eyebrow">uma retrospectiva nada oficial</div>
+    <h1>OUR<br>WRAPPED<span style="color:#fff">.</span></h1>
+    <p>Dois corações, várias músicas e uma história que merece replay.</p>
+    <div class="sticker">EDIÇÃO: NÓS DUAS ♡</div>
+  </section>
+
+  <section class="slide pink">
+    <div class="eyebrow">tudo começou em</div>
+    <div class="big-date">13<br>JUNHO</div>
+    <h2 style="margin-top:28px">O nosso dia.</h2>
+    <p>Foi quando a nossa história ganhou um novo capítulo — e uma trilha sonora.</p>
+  </section>
+
+  <section class="slide purple">
+    <div class="eyebrow">faixa mais especial</div>
+    <div class="record"></div>
+    <div class="music-title">Totalmente Seu</div>
+    <div class="artist">Marisa Monte</div>
+    <p class="small">Tem música que toca. E tem música que faz a gente lembrar de alguém.</p>
+  </section>
+
+  <section class="slide orange">
+    <div class="eyebrow">categoria desbloqueada</div>
+    <h2>MEU<br>FEAT<br>FAVORITO.</h2>
+    <p>Entre todas as combinações possíveis, a minha favorita sempre vai ser a nossa.</p>
+    <div class="sticker">10/10 • SEM SKIP</div>
+  </section>
+
+  <section class="slide blue">
+    <div class="eyebrow">o que vem por aí?</div>
+    <h2>MAIS<br>MEMÓRIAS.<br>MAIS MÚSICAS.</h2>
+    <p>Que a gente continue colecionando momentos que merecem virar trilha sonora.</p>
+    <div class="heart">♡</div>
+  </section>
+
+  <section class="slide dark">
+    <div class="eyebrow" style="color:var(--green)">e agora, aperta o play</div>
+    <h2>VOCÊ É<br>MINHA<br>PARTE FAVORITA.</h2>
+    <p>Obrigada por fazer parte da minha história. Que nunca faltem motivos para criar novas lembranças juntas. Eu te amo. ♡</p>
+    <a class="cta" href="https://open.spotify.com/playlist/2nZwVEUaYh9wjDEgztPqUQ?si=36664cfc29904891&pt=ce358df9354f3bfc5ad7c3429401254d" target="_blank" rel="noopener">▶ OUVIR NOSSA PLAYLIST</a>
+    <div class="small">feito especialmente para você ♡</div>
+  </section>
+</main>
+
+<nav class="controls">
+  <button id="back" type="button" disabled>VOLTAR</button>
+  <button id="next" type="button">CONTINUAR →</button>
+</nav>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const bars = [...document.querySelectorAll('.bar span')];
+  const counter = document.getElementById('counter');
+  const back = document.getElementById('back');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  function showSlide(index) {
+    current = Math.max(0, Math.min(index, slides.length - 1));
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    bars.forEach((bar, i) => bar.style.width = i <= current ? '100%' : '0');
+    counter.textContent = `${String(current + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+    back.disabled = current === 0;
+    next.textContent = current === slides.length - 1 ? 'RECOMEÇAR ↻' : 'CONTINUAR →';
+  }
+  back.addEventListener('click', () => showSlide(current - 1));
+  next.addEventListener('click', () => showSlide(current === slides.length - 1 ? 0 : current + 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') showSlide(current === slides.length - 1 ? 0 : current + 1);
+    if (e.key === 'ArrowLeft') showSlide(current - 1);
+  });
+</script>
+</body>
+</html>
